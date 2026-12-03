@@ -71,6 +71,51 @@
       <p class="label">§ 02 · Projects</p>
       <h2>Prototypes I have built</h2>
 
+      <!-- Smart weight (personal project, in progress) -->
+      <article class="thesis">
+        <div class="thesis-meta">
+          <span class="badge">In progress · Prototype</span>
+          <span>Personal project</span>
+          <span>Status: 3 Dec 2026</span>
+        </div>
+        <h3>Smart Weight: a sensor pod that counts reps</h3>
+        <div class="figs">
+          <figure class="wide">
+            <img src="assets/img/smart-weight-biceps-curl.png" width="960" height="720" loading="lazy"
+                 alt="Three stacked plots of biceps curls: simulated dumbbell and wrist acceleration with a line at each rep, simulated dumbbell rotation, and real smartwatch acceleration from 10 curls">
+            <figcaption>Biceps curls as a sensor sees them. Top and middle: simulation. Bottom: real smartwatch data from the wrist (MM-Fit dataset, CC BY 4.0).</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/smart-weight-mujoco-viewer.png" width="1100" height="640" loading="lazy"
+                 alt="3D viewer showing a kettlebell with arrows for acceleration (yellow) and magnetic field (magenta)">
+            <figcaption>My 3D viewer: acceleration and magnetic-field arrows on a kettlebell.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/smart-weight-pod-cad.png" width="1100" height="550" loading="lazy"
+                 alt="CAD render of the pod v0 enclosure, base and lid">
+            <figcaption>Pod enclosure v0 in CAD, about 56 × 34 × 21 mm. Not printed yet.</figcaption>
+          </figure>
+        </div>
+        <p>
+          A small sensor pod on a dumbbell or kettlebell that recognises the exercise and counts
+          repetitions, with the model running on the device. The bench prototype already streams
+          sensor data. The model has only seen synthetic data so far. The first test on a real
+          weight is next.
+        </p>
+        <dl class="stats">
+          <div><dt>128 Hz</dt><dd>bench sensor stream, 0 of 76,734 rows lost</dd></div>
+          <div><dt>~6.4 KB</dt><dd>int8 model for the device, trained on synthetic data</dd></div>
+          <div><dt>10</dt><dd>exercises in the data, 7 of them also with real wrist data</dd></div>
+        </dl>
+        <ul class="tags">
+          <li>nRF52840</li><li>BNO085</li><li>TinyML</li><li>1D-CNN</li><li>BLE</li>
+          <li>MuJoCo</li><li>CAD</li><li>Python</li><li>C++</li>
+        </ul>
+        <div class="links">
+          <a class="more-link" href="smart-weight.html">See the full project and its status →</a>
+        </div>
+      </article>
+
       <!-- Master's thesis -->
       <article class="thesis">
         <div class="thesis-meta">

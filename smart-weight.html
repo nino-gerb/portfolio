@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart weight — a sensor pod that counts reps · Nino Gerber</title>
+  <meta name="description" content="Smart weight: a prototype sensor pod for dumbbells and kettlebells that recognises the exercise and counts repetitions, with the model running on the device. Project status, data and hardware.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html#top">Nino Gerber</a>
+      <nav>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#projects">Projects</a>
+        <a class="nav-cta" href="index.html#contact">Get in touch →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ 1 · THE IDEA ============ -->
+    <section class="hero wrap sw-hero">
+      <div class="thesis-meta">
+        <span class="badge">In progress · Prototype</span>
+        <span>Personal project</span>
+        <span>Status: 3 Dec 2026</span>
+      </div>
+      <h1>Smart weight: a sensor pod that counts your reps.</h1>
+      <p class="lead">
+        A small sensor pod on a dumbbell or kettlebell that recognises the exercise and counts
+        repetitions, with the model running on the device.
+      </p>
+      <dl class="stats">
+        <div><dt>128 Hz</dt><dd>sensor stream from the bench prototype</dd></div>
+        <div><dt>0 of 76,734</dt><dd>rows lost in a 10-minute desk run</dd></div>
+        <div><dt>~6.4 KB</dt><dd>size of the on-device model (int8)</dd></div>
+        <div><dt>10</dt><dd>exercises in the data, 7 also with real wrist data</dd></div>
+      </dl>
+      <p class="note">
+        <strong>Honest status:</strong> this is a working bench prototype, not a finished product.
+        The model has only been tested on synthetic data so far. The first test on a real weight is next.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="#timeline">Jump to the project status</a>
+        <a class="btn" href="index.html#projects">← All projects</a>
+      </div>
+    </section>
+
+    <!-- ============ 2 · THE BICEPS-CURL HERO ============ -->
+    <section id="curl" class="wrap section">
+      <p class="label">§ 01 · What a biceps curl looks like to a sensor</p>
+      <h2>Ten curls. Ten clear waves.</h2>
+      <p class="sec-lead">Every rep leaves a repeating pattern in the motion data. That pattern is what the model learns to count and to recognise.</p>
+      <article class="thesis">
+        <div class="figs">
+          <figure class="wide">
+            <img src="assets/img/smart-weight-biceps-curl.png" width="960" height="720" loading="lazy"
+                 alt="Three stacked plots. Top: simulated acceleration of a dumbbell end cap and a wrist during 10 biceps curls, with a vertical line at each rep. Middle: simulated dumbbell rotation rate. Bottom: real smartwatch acceleration from a person doing 10 alternating biceps curls, with the labelled set shaded.">
+            <figcaption>Top and middle: simulation. Bottom: real data from a smartwatch on the wrist (not a sensor on the dumbbell).</figcaption>
+          </figure>
+        </div>
+        <div class="panel-key">
+          <div>
+            <span class="badge sim">Simulated</span>
+            <h4>Top</h4>
+            <p>A virtual skeleton in the MuJoCo physics engine does biceps curls. A virtual sensor on the dumbbell (blue) and one on the wrist (orange). Vertical lines mark the reps.</p>
+          </div>
+          <div>
+            <span class="badge sim">Simulated</span>
+            <h4>Middle</h4>
+            <p>How fast the virtual dumbbell rotates. Each curl swings it forward and back.</p>
+          </div>
+          <div>
+            <span class="badge">Real data</span>
+            <h4>Bottom</h4>
+            <p>A real person, 10 alternating curls, recorded by a smartwatch on the wrist. The shaded area is the labelled set.</p>
+          </div>
+        </div>
+        <p class="credit">Real data: MM-Fit dataset by Strömbäck, Huang and Radu (2020), licensed
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> ·
+          <a href="https://mmfit.github.io/" rel="noopener">mmfit.github.io</a></p>
+      </article>
+    </section>
+
+    <!-- ============ 3 · HARDWARE ============ -->
+    <section id="hardware" class="wrap section">
+      <p class="label">§ 02 · Hardware</p>
+      <h2>Two small boards, one future pod.</h2>
+      <p class="sec-lead">On the bench, a microcontroller and a motion sensor already stream data. The enclosure is designed, but not built yet.</p>
+
+      <article class="thesis">
+        <div class="split">
+          <figure>
+            <img src="assets/img/smart-weight-bench.jpg" width="1200" height="1600" loading="lazy"
+                 alt="Top view on a white table: the Seeed XIAO nRF52840 board with a USB-C cable plugged in, and below it the Adafruit BNO085 sensor board. The two boards are not connected in this photo.">
+            <figcaption>The two bench boards, photographed separately (not wired together in this photo).</figcaption>
+          </figure>
+          <ul class="parts">
+            <li><b>Seeed XIAO nRF52840</b>Thumb-sized microcontroller with Bluetooth. Runs the firmware and the model.</li>
+            <li><b>Adafruit BNO085</b>Motion sensor: accelerometer, gyroscope and magnetometer, with orientation built in.</li>
+            <li><b>Connection</b>The two boards talk over I²C. They stream at 128 Hz over USB or Bluetooth.</li>
+            <li><b>Power</b>USB on the bench. The battery is not fitted yet.</li>
+          </ul>
+        </div>
+
+        <div class="figs">
+          <figure>
+            <img src="assets/img/smart-weight-pod-cad.png" width="1100" height="550" loading="lazy"
+                 alt="3D CAD render of the pod v0 enclosure, base on the left and lid on the right, with the title: pod v0, datasheet dims, confirm: 56.2 by 33.6 by 20.63 millimetres">
+            <figcaption>Pod enclosure v0 in CAD: about 56 × 34 × 21 mm. Dimensions from datasheets, still to be confirmed. Not printed yet.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/smart-weight-mujoco-viewer.png" width="1100" height="640" loading="lazy"
+                 alt="3D viewer showing a kettlebell with a sensor, a yellow arrow for acceleration labelled a 0.93 g and a magenta arrow for the magnetic field labelled B 50 microtesla">
+            <figcaption>My 3D viewer: a kettlebell with arrows for acceleration (yellow) and magnetic field (magenta). Not a calibrated measurement.</figcaption>
+          </figure>
+        </div>
+
+        <p class="label tl-label">What runs on the device · firmware 0.3</p>
+        <ul class="fw">
+          <li><span>USB streaming at 128 Hz</span><span class="badge">Tested on the bench</span></li>
+          <li><span>Bluetooth streaming</span><span class="badge">Tested on the bench</span></li>
+          <li><span>On-device model (int8)</span><span class="badge sim">Included</span></li>
+          <li><span>Sensor calibration</span><span class="badge sim">Included · bench test pending</span></li>
+          <li><span>Flash logger (record without a computer)</span><span class="badge sim">Included · bench test pending</span></li>
+        </ul>
+        <ul class="tags">
+          <li>nRF52840</li><li>BNO085</li><li>I²C</li><li>BLE</li><li>C++ firmware</li><li>int8 CNN</li>
+          <li>Python tools</li><li>MuJoCo</li><li>CAD</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ============ 4 · DATA SOURCES ============ -->
+    <section id="data" class="wrap section">
+      <p class="label">§ 03 · Data sources</p>
+      <h2>Two datasets, same ten exercises.</h2>
+      <p class="sec-lead">There is no recording from a sensor on a weight yet. For now the data comes from simulation and from real wrist data. The model so far was trained on the simulated part only.</p>
+
+      <div class="sw-cards">
+        <article class="sw-card">
+          <span class="badge sim">Simulated</span>
+          <h3>Virtual skeleton (MuJoCo)</h3>
+          <dl class="stats">
+            <div><dt>120</dt><dd>sessions</dd></div>
+            <div><dt>12</dt><dd>per exercise</dd></div>
+          </dl>
+          <p>A scripted upper-body skeleton, not captured motion. A virtual sensor sits on the dumbbell end cap, a second one on the wrist.</p>
+          <p class="fine">All 10 exercises.</p>
+        </article>
+        <article class="sw-card">
+          <span class="badge">Real data</span>
+          <h3>MM-Fit smartwatch</h3>
+          <dl class="stats">
+            <div><dt>616</dt><dd>labelled sets</dd></div>
+            <div><dt>7 of 10</dt><dd>exercises</dd></div>
+          </dl>
+          <p>Real people wearing a smartwatch. The sensor is on the wrist, not on the dumbbell. Squats and lunges in this set are bodyweight.</p>
+          <p class="fine credit">Credit: <a href="https://mmfit.github.io/" rel="noopener">MM-Fit dataset</a> (Strömbäck, Huang, Radu, 2020), CC BY 4.0.</p>
+        </article>
+        <article class="sw-card placeholder">
+          <span class="badge next">Next</span>
+          <h3>My own recordings</h3>
+          <p>Empty for now. This is where labelled sessions from the real pod on a real weight will go.</p>
+        </article>
+      </div>
+
+      <p class="label">The ten exercises</p>
+      <ul class="tags ex-chips">
+        <li>Biceps curl</li>
+        <li class="sim">Hammer curl <small>synthetic only</small></li>
+        <li>Shoulder press</li>
+        <li>Lateral raise</li>
+        <li class="sim">Front raise <small>synthetic only</small></li>
+        <li class="sim">Chest fly <small>synthetic only</small></li>
+        <li>Triceps extension</li>
+        <li>Bent-over row</li>
+        <li>Goblet squat</li>
+        <li>Lunge</li>
+      </ul>
+      <p class="chip-key">Solid outline: simulated and real (MM-Fit) data. Dashed outline: simulated data only.</p>
+
+      <article class="thesis" style="margin-top:32px">
+        <h3>The model so far</h3>
+        <p>A small neural network (a 1D CNN) that is tiny enough to run on the pod itself. Trained on synthetic data only.</p>
+        <dl class="stats">
+          <div><dt>~6.5k</dt><dd>parameters</dd></div>
+          <div><dt>~6.4 KB</dt><dd>as an int8 model</dd></div>
+          <div><dt>0.985</dt><dd>accuracy on a synthetic test set</dd></div>
+        </dl>
+        <p class="note"><strong>Read this number carefully:</strong> 0.985 was measured on simulated windows only. It is not real-world accuracy. Checking the model on real data from a sensor on a weight is the next step.</p>
+      </article>
+    </section>
+
+    <!-- ============ 5 · DONE / NEXT ============ -->
+    <section id="timeline" class="wrap section">
+      <p class="label">§ 04 · Project status · 3 Dec 2026</p>
+      <h2>What is done. What is next.</h2>
+
+      <p class="label tl-label">Done · 6</p>
+      <ol class="timeline">
+        <li>
+          <h3>Bench streaming</h3>
+          <p>XIAO nRF52840 and BNO085 stream at 128 Hz. A 10-minute desk run recorded 76,734 rows, with 0 rows lost over USB.</p>
+        </li>
+        <li>
+          <h3>Firmware 0.3</h3>
+          <p>Includes Bluetooth streaming (tested on hardware), calibration, a flash logger and the on-device int8 model. Calibration and the flash logger still need a bench test.</p>
+        </li>
+        <li>
+          <h3>Host tools</h3>
+          <p>Record, plot and replay sessions, plus the 3D viewer.</p>
+        </li>
+        <li>
+          <h3>Pod enclosure, CAD v0</h3>
+          <p>About 56 × 34 × 21 mm. Designed, not printed.</p>
+        </li>
+        <li>
+          <h3>Two datasets with the same 10 exercises</h3>
+          <p>120 simulated sessions and 616 real labelled wrist sets (MM-Fit).</p>
+        </li>
+        <li>
+          <h3>First model, on synthetic data</h3>
+          <p>A small CNN (~6.5k parameters, ~6.4 KB as int8). 0.985 accuracy on a synthetic test set. Not real-world accuracy.</p>
+        </li>
+      </ol>
+
+      <p class="label tl-label">Next · 3</p>
+      <ol class="timeline next-list">
+        <li>
+          <h3>Print the pod and mount it on a weight</h3>
+          <p>Turn the CAD into a real pod and fix it to a dumbbell or kettlebell.</p>
+        </li>
+        <li>
+          <h3>Record my own labelled sessions</h3>
+          <p>Real lifts, with the sensor on the weight, labelled by exercise.</p>
+        </li>
+        <li>
+          <h3>Check the model on real data from the weight</h3>
+          <p>The honest test: does it still recognise the exercise and count the reps?</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="wrap section">
+      <p class="label">§ 05 · Like this?</p>
+      <h2>Have a sensor idea of your own?</h2>
+      <p class="sec-lead">This is how I work: a small proof of concept on real hardware, an honest status, a clear next step.</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html#contact">Get in touch →</a>
+        <a class="btn" href="index.html#projects">← All projects</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>© <span id="year">2026</span> Nino Gerber</p></div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
