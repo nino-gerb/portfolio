@@ -71,45 +71,202 @@
       <p class="label">§ 02 · Projects</p>
       <h2>Prototypes I have built</h2>
 
-      <!-- Smart weight (personal project, in progress) -->
-      <article class="thesis band band-3">
-        <div class="band-text">
+      <!-- Smart weight (personal project, in progress): one project, moves sideways -->
+      <article class="thesis sw-carousel" id="smart-weight" aria-roledescription="carousel" aria-label="Smart Weight project, 5 slides">
+        <div class="car-head">
           <div class="thesis-meta">
             <span class="badge">In progress · Prototype</span>
             <span>Personal project · Status: 3 Dec 2026</span>
           </div>
-          <h3>Smart Weight: a sensor pod that counts reps</h3>
-          <p>
-            A small sensor pod on a dumbbell or kettlebell that recognises the exercise and counts
-            repetitions, with the model running on the device.
-          </p>
-          <dl class="stats">
-            <div><dt>128 Hz</dt><dd>bench sensor stream, 0 of 76,734 rows lost</dd></div>
-            <div><dt>~6.4 KB</dt><dd>int8 model, trained on synthetic data only</dd></div>
-          </dl>
-          <div class="links">
-            <a class="more-link" href="smart-weight.html">See the full project and its status →</a>
+          <div class="car-ctrl" hidden>
+            <button type="button" class="car-btn" data-dir="-1" aria-label="Previous slide">←</button>
+            <span class="car-count" aria-live="polite"><b>1</b> / 5</span>
+            <button type="button" class="car-btn" data-dir="1" aria-label="Next slide">→</button>
           </div>
         </div>
-        <figure class="band-main">
-          <a href="assets/img/smart-weight-biceps-curl.png" target="_blank" rel="noopener" title="Open the plot full size">
-            <img src="assets/img/smart-weight-biceps-curl.png" width="960" height="720" loading="lazy"
-                 alt="Three stacked plots of biceps curls: simulated dumbbell and wrist acceleration with a line at each rep, simulated dumbbell rotation, and real smartwatch acceleration from 10 curls">
-          </a>
-          <figcaption>Biceps curls as a sensor sees them. Top and middle: simulation. Bottom: real smartwatch data from the wrist (MM-Fit dataset, CC BY 4.0). Click to enlarge.</figcaption>
-        </figure>
-        <div class="band-side">
-          <figure>
-            <img src="assets/img/smart-weight-mujoco-viewer.png" width="1100" height="640" loading="lazy"
-                 alt="3D viewer showing a kettlebell with arrows for acceleration (yellow) and magnetic field (magenta)">
-            <figcaption>My 3D viewer: acceleration (yellow) and magnetic-field (magenta) arrows on a kettlebell.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/smart-weight-pod-cad.png" width="1100" height="550" loading="lazy"
-                 alt="CAD render of the pod v0 enclosure, base and lid">
-            <figcaption>Pod enclosure v0 in CAD, about 56 × 34 × 21 mm. Not printed yet.</figcaption>
-          </figure>
+        <div class="car-tabs" role="group" aria-label="Slides" hidden>
+          <button type="button" data-go="0" aria-current="true"><i>1</i><span class="t-label">Idea</span></button>
+          <button type="button" data-go="1"><i>2</i><span class="t-label">Biceps curl</span></button>
+          <button type="button" data-go="2"><i>3</i><span class="t-label">Hardware</span></button>
+          <button type="button" data-go="3"><i>4</i><span class="t-label">Data</span></button>
+          <button type="button" data-go="4"><i>5</i><span class="t-label">Status</span></button>
         </div>
+
+        <div class="car-track" tabindex="0" aria-label="Smart Weight slides. Swipe sideways or use the left and right arrow keys.">
+          <!-- 1 · Idea -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Idea">
+            <p class="label">1 · The idea</p>
+            <div class="car-cols car-idea">
+              <div>
+                <h3>Smart Weight: a sensor pod that counts reps</h3>
+                <p class="car-lead">
+                  A small sensor pod on a dumbbell or kettlebell that recognises the exercise and counts
+                  repetitions, with the model running on the device.
+                </p>
+                <p class="note">
+                  <strong>Honest status:</strong> this is a working bench prototype, not a finished product.
+                  The model has only been tested on synthetic data so far. The first test on a real weight is next.
+                </p>
+              </div>
+              <div>
+                <dl class="stats">
+                  <div><dt>128 Hz</dt><dd>sensor stream from the bench prototype</dd></div>
+                  <div><dt>0 of 76,734</dt><dd>rows lost in a 10-minute desk run</dd></div>
+                  <div><dt>~6.4 KB</dt><dd>size of the on-device model (int8)</dd></div>
+                  <div><dt>10</dt><dd>exercises in the data, 7 also with real wrist data</dd></div>
+                </dl>
+                <ul class="tags">
+                  <li>nRF52840</li><li>BNO085</li><li>TinyML</li><li>1D-CNN</li><li>BLE</li>
+                  <li>MuJoCo</li><li>CAD</li><li>Python</li><li>C++</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 · Biceps curl -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Biceps curl">
+            <p class="label">2 · What a biceps curl looks like to a sensor</p>
+            <div class="car-cols car-curl">
+              <figure>
+                <a href="assets/img/smart-weight-biceps-curl.png" target="_blank" rel="noopener" title="Open the plot full size">
+                  <img src="assets/img/smart-weight-biceps-curl.png" width="960" height="720" loading="lazy"
+                       alt="Three stacked plots. Top: simulated acceleration of a dumbbell end cap and a wrist during 10 biceps curls, with a vertical line at each rep. Middle: simulated dumbbell rotation rate. Bottom: real smartwatch acceleration from a person doing 10 alternating biceps curls, with the labelled set shaded.">
+                </a>
+                <figcaption>Top and middle: simulation. Bottom: real data from a smartwatch on the wrist (not a sensor on the dumbbell). Real data: <a href="https://mmfit.github.io/" rel="noopener">MM-Fit dataset</a> (Strömbäck, Huang, Radu, 2020), CC BY 4.0. Click the plot to enlarge.</figcaption>
+              </figure>
+              <div class="panel-key">
+                <div>
+                  <span class="badge sim">Simulated</span>
+                  <h4>Top</h4>
+                  <p>A virtual skeleton in the MuJoCo physics engine does biceps curls. A virtual sensor on the dumbbell (blue) and one on the wrist (orange). Vertical lines mark the reps.</p>
+                </div>
+                <div>
+                  <span class="badge sim">Simulated</span>
+                  <h4>Middle</h4>
+                  <p>How fast the virtual dumbbell rotates. Each curl swings it forward and back.</p>
+                </div>
+                <div>
+                  <span class="badge">Real data</span>
+                  <h4>Bottom</h4>
+                  <p>A real person, 10 alternating curls, recorded by a smartwatch on the wrist. The shaded area is the labelled set.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 · Hardware -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Hardware">
+            <p class="label">3 · Hardware: two small boards, one future pod</p>
+            <div class="car-cols car-hw">
+              <figure>
+                <img src="assets/img/smart-weight-bench.jpg" width="1200" height="1600" loading="lazy"
+                     alt="Top view on a white table: the Seeed XIAO nRF52840 board with a USB-C cable plugged in, and below it the Adafruit BNO085 sensor board. The two boards are not connected in this photo.">
+                <figcaption>The two bench boards, photographed separately (not wired together in this photo).</figcaption>
+              </figure>
+              <ul class="parts">
+                <li><b>Seeed XIAO nRF52840</b>Thumb-sized microcontroller with Bluetooth. Runs the firmware and the model.</li>
+                <li><b>Adafruit BNO085</b>Motion sensor: accelerometer, gyroscope and magnetometer, with orientation built in.</li>
+                <li><b>Connection</b>I²C between the boards. Streams at 128 Hz over USB or Bluetooth.</li>
+                <li><b>Power</b>USB on the bench. The battery is not fitted yet.</li>
+              </ul>
+              <div class="car-stack">
+                <figure>
+                  <img src="assets/img/smart-weight-pod-cad.png" width="1100" height="550" loading="lazy"
+                       alt="3D CAD render of the pod v0 enclosure, base on the left and lid on the right, with the title: pod v0, datasheet dims, confirm: 56.2 by 33.6 by 20.63 millimetres">
+                  <figcaption>Pod enclosure v0 in CAD: about 56 × 34 × 21 mm, dimensions still to be confirmed. Not printed yet.</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/smart-weight-mujoco-viewer.png" width="1100" height="640" loading="lazy"
+                       alt="3D viewer showing a kettlebell with a sensor, a yellow arrow for acceleration labelled a 0.93 g and a magenta arrow for the magnetic field labelled B 50 microtesla">
+                  <figcaption>My 3D viewer: acceleration (yellow) and magnetic-field (magenta) arrows on a kettlebell. Not a calibrated measurement.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 · Data -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Data sources">
+            <p class="label">4 · Data sources: two datasets, same ten exercises</p>
+            <div class="car-data">
+              <article class="sw-card">
+                <span class="badge sim">Simulated</span>
+                <h3>Virtual skeleton (MuJoCo)</h3>
+                <dl class="stats">
+                  <div><dt>120</dt><dd>sessions, 12 per exercise</dd></div>
+                </dl>
+                <p>A scripted upper-body skeleton, not captured motion. A virtual sensor on the dumbbell end cap, a second one on the wrist. All 10 exercises.</p>
+              </article>
+              <article class="sw-card">
+                <span class="badge">Real data</span>
+                <h3>MM-Fit smartwatch</h3>
+                <dl class="stats">
+                  <div><dt>616</dt><dd>labelled sets, 7 of 10 exercises</dd></div>
+                </dl>
+                <p>Real people wearing a smartwatch: the sensor is on the wrist, not on the dumbbell. Squats and lunges are bodyweight.</p>
+                <p class="fine credit">Credit: <a href="https://mmfit.github.io/" rel="noopener">MM-Fit dataset</a> (Strömbäck, Huang, Radu, 2020), CC BY 4.0.</p>
+              </article>
+              <article class="sw-card placeholder">
+                <span class="badge next">Next</span>
+                <h3>My own recordings</h3>
+                <p>Empty for now. This is where labelled sessions from the real pod on a real weight will go.</p>
+              </article>
+            </div>
+            <div class="car-cols car-model">
+              <div>
+                <p class="label">The ten exercises</p>
+                <ul class="tags ex-chips">
+                  <li>Biceps curl</li>
+                  <li class="sim">Hammer curl <small>synthetic only</small></li>
+                  <li>Shoulder press</li>
+                  <li>Lateral raise</li>
+                  <li class="sim">Front raise <small>synthetic only</small></li>
+                  <li class="sim">Chest fly <small>synthetic only</small></li>
+                  <li>Triceps extension</li>
+                  <li>Bent-over row</li>
+                  <li>Goblet squat</li>
+                  <li>Lunge</li>
+                </ul>
+                <p class="chip-key">Solid outline: simulated and real (MM-Fit) data. Dashed: simulated data only.</p>
+              </div>
+              <div>
+                <p class="label">The model so far · synthetic data only</p>
+                <dl class="stats">
+                  <div><dt>~6.5k</dt><dd>parameters</dd></div>
+                  <div><dt>~6.4 KB</dt><dd>as an int8 model</dd></div>
+                  <div><dt>0.985</dt><dd>accuracy, synthetic test set</dd></div>
+                </dl>
+                <p class="note"><strong>0.985 is not real-world accuracy.</strong> It was measured on simulated windows only. Checking the model on real data from a sensor on a weight is the next step.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 · Status -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Project status">
+            <p class="label">5 · Project status · 3 Dec 2026</p>
+            <div class="car-cols car-status">
+              <div>
+                <p class="label tl-label">Done · 6</p>
+                <ol class="timeline">
+                  <li><h3>Bench streaming</h3><p>XIAO nRF52840 and BNO085 stream at 128 Hz. A 10-minute desk run recorded 76,734 rows, with 0 rows lost over USB.</p></li>
+                  <li><h3>Firmware 0.3</h3><p>Includes Bluetooth streaming (tested on hardware), calibration, a flash logger and the on-device int8 model. Calibration and the flash logger still need a bench test.</p></li>
+                  <li><h3>Host tools</h3><p>Record, plot and replay sessions, plus the 3D viewer.</p></li>
+                  <li><h3>Pod enclosure, CAD v0</h3><p>About 56 × 34 × 21 mm. Designed, not printed.</p></li>
+                  <li><h3>Two datasets with the same 10 exercises</h3><p>120 simulated sessions and 616 real labelled wrist sets (MM-Fit).</p></li>
+                  <li><h3>First model, on synthetic data</h3><p>A small CNN (~6.5k parameters, ~6.4 KB as int8). 0.985 accuracy on a synthetic test set. Not real-world accuracy.</p></li>
+                </ol>
+              </div>
+              <div>
+                <p class="label tl-label">Next · 3</p>
+                <ol class="timeline next-list">
+                  <li><h3>Print the pod and mount it on a weight</h3><p>Turn the CAD into a real pod and fix it to a dumbbell or kettlebell.</p></li>
+                  <li><h3>Record my own labelled sessions</h3><p>Real lifts, with the sensor on the weight, labelled by exercise.</p></li>
+                  <li><h3>Check the model on real data from the weight</h3><p>The honest test: does it still recognise the exercise and count the reps?</p></li>
+                </ol>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="car-hint" hidden>Swipe sideways, or use the arrows, to follow the project →</p>
       </article>
 
       <!-- Master's thesis -->
@@ -325,6 +482,59 @@
       location.href = 'mailto:nino.gerber@gmail.com?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(f.message.value.trim() + '\n\n— ' + who);
     });
+  </script>
+  <script>
+    (function () {
+      var root = document.getElementById('smart-weight');
+      if (!root) return;
+      var track = root.querySelector('.car-track');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.car-slide'));
+      var tabs = root.querySelectorAll('.car-tabs button');
+      var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
+      var count = root.querySelector('.car-count');
+      var names = ['Idea', 'Biceps curl', 'Hardware', 'Data', 'Status'];
+      var idx = 0, ticking = false;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.querySelector('.car-ctrl').hidden = false;
+      root.querySelector('.car-tabs').hidden = false;
+      root.querySelector('.car-hint').hidden = false;
+      root.classList.add('is-ready');
+
+      function fit() { track.style.height = slides[idx].offsetHeight + 'px'; }
+      function update() {
+        var i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        if (i !== idx || !track.style.height) { idx = i; fit(); }
+        count.innerHTML = '<b>' + (idx + 1) + '</b> / ' + slides.length;
+        prev.disabled = idx === 0; next.disabled = idx === slides.length - 1;
+        for (var t = 0; t < tabs.length; t++) {
+          if (t === idx) tabs[t].setAttribute('aria-current', 'true'); else tabs[t].removeAttribute('aria-current');
+        }
+      }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+      }
+      track.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
+      }, { passive: true });
+      prev.addEventListener('click', function () { go(idx - 1); });
+      next.addEventListener('click', function () { go(idx + 1); });
+      for (var t = 0; t < tabs.length; t++) {
+        (function (n) { tabs[n].addEventListener('click', function () { go(n); }); })(t);
+      }
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      });
+      window.addEventListener('resize', function () {
+        track.scrollTo({ left: idx * track.clientWidth, behavior: 'auto' }); fit();
+      });
+      Array.prototype.forEach.call(track.querySelectorAll('img'), function (im) {
+        im.addEventListener('load', fit);
+      });
+      if (window.ResizeObserver) { new ResizeObserver(fit).observe(slides[0]); slides.forEach(function (s) { new ResizeObserver(function () { if (s === slides[idx]) fit(); }).observe(s); }); }
+      update();
+    })();
   </script>
 </body>
 </html>
