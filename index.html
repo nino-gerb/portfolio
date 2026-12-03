@@ -93,9 +93,21 @@
         </div>
 
         <div class="car-track" tabindex="0" aria-label="Smart Weight slides. Swipe sideways or use the left and right arrow keys.">
-          <!-- 1 · Idea -->
-          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Idea">
-            <p class="label">1 · The idea</p>
+          <!-- 1 · Idea: leads with the photos of the two boards -->
+          <section class="car-slide car-slide-hero" role="group" aria-roledescription="slide" aria-label="1 of 5: Idea">
+            <div class="car-shots">
+              <figure>
+                <img src="assets/img/smart-weight-xiao.jpg" width="460" height="390"
+                     alt="Close-up from above of the Seeed XIAO nRF52840 microcontroller board with a USB-C cable plugged in, on a white desk">
+                <span class="shot-tag"><b>Seeed XIAO nRF52840</b>microcontroller with Bluetooth</span>
+              </figure>
+              <figure>
+                <img src="assets/img/smart-weight-bno085.jpg" width="460" height="390"
+                     alt="Close-up from above of the Adafruit BNO085 9-DoF motion sensor board on a white desk">
+                <span class="shot-tag"><b>Adafruit BNO085</b>accelerometer, gyroscope, magnetometer</span>
+              </figure>
+              <p class="shot-cap">The two bench boards, photographed separately (not wired together in these photos).</p>
+            </div>
             <div class="car-cols car-idea">
               <div>
                 <h3>Smart Weight: a sensor pod that counts reps</h3>
@@ -103,24 +115,18 @@
                   A small sensor pod on a dumbbell or kettlebell that recognises the exercise and counts
                   repetitions, with the model running on the device.
                 </p>
-                <p class="note">
-                  <strong>Honest status:</strong> this is a working bench prototype, not a finished product.
-                  The model has only been tested on synthetic data so far. The first test on a real weight is next.
-                </p>
               </div>
-              <div>
-                <dl class="stats">
-                  <div><dt>128 Hz</dt><dd>sensor stream from the bench prototype</dd></div>
-                  <div><dt>0 of 76,734</dt><dd>rows lost in a 10-minute desk run</dd></div>
-                  <div><dt>~6.4 KB</dt><dd>size of the on-device model (int8)</dd></div>
-                  <div><dt>10</dt><dd>exercises in the data, 7 also with real wrist data</dd></div>
-                </dl>
-                <ul class="tags">
-                  <li>nRF52840</li><li>BNO085</li><li>TinyML</li><li>1D-CNN</li><li>BLE</li>
-                  <li>MuJoCo</li><li>CAD</li><li>Python</li><li>C++</li>
-                </ul>
-              </div>
+              <p class="note">
+                <strong>Honest status:</strong> this is a working bench prototype, not a finished product.
+                The model has only been tested on synthetic data so far. The first test on a real weight is next.
+              </p>
             </div>
+            <dl class="stats car-stats">
+              <div><dt>128 Hz</dt><dd>sensor stream from the bench prototype</dd></div>
+              <div><dt>0 of 76,734</dt><dd>rows lost in a 10-minute desk run</dd></div>
+              <div><dt>~6.4 KB</dt><dd>size of the on-device model (int8)</dd></div>
+              <div><dt>10</dt><dd>exercises in the data, 7 also with real wrist data</dd></div>
+            </dl>
           </section>
 
           <!-- 2 · Biceps curl -->
