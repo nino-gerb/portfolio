@@ -330,49 +330,165 @@
         </div>
       </article>
 
-      <!-- Bachelor's thesis -->
-      <article class="thesis band band-2">
-        <div class="band-text">
+      <!-- Bachelor's thesis: one project, moves sideways -->
+      <article class="thesis sw-carousel bach-carousel" id="bachelor-thesis" aria-roledescription="carousel" aria-label="Bachelor's thesis, Digital Slot Car Controller, 5 slides">
+        <div class="car-head">
           <div class="thesis-meta">
             <span class="badge">Bachelor's thesis</span>
             <span>HE-Arc · for ORS Kart Racing</span>
             <span>August 2022</span>
           </div>
-          <h3>Digital Slot Car Controller</h3>
-          <p>
-            A prototype slot car controller built around two custom PCBs. The handheld controller
-            reads a friction-free magnetic trigger and four rotary encoders, shows speed and settings
-            on an OLED display, and runs on a USB-rechargeable battery. The base drives the car's DC
-            motor through an H-bridge and talks to the controller by cable or Bluetooth Low Energy.
-          </p>
-          <p>
-            The work covered component research and selection, schematics, PCB layout, firmware on
-            NXP Kinetis microcontrollers, and testing of the trigger, transmission and motor output.
-          </p>
+          <div class="car-ctrl" hidden>
+            <button type="button" class="car-btn" data-dir="-1" aria-label="Previous slide">←</button>
+            <span class="car-count" aria-live="polite"><b>1</b> / 5</span>
+            <button type="button" class="car-btn" data-dir="1" aria-label="Next slide">→</button>
+          </div>
         </div>
-        <div class="figs band-figs">
-          <figure>
-            <img src="assets/img/slot-car-controller.jpg" width="972" height="467" loading="lazy"
-                 alt="Prototype: the base board with SD card connected to the transparent hand controller with trigger and rotary buttons">
-            <figcaption>The finished prototype: base board (left) and hand controller.</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/img/slot-car-controller-pcb.jpg" width="1600" height="615" loading="lazy"
-                 alt="PCB layout of the controller board, shaped to fit inside the controller casing, with the battery area marked">
-            <figcaption>Controller PCB layout, shaped to fit the existing casing.</figcaption>
-          </figure>
+        <div class="car-tabs" role="group" aria-label="Slides" hidden>
+          <button type="button" data-go="0" aria-current="true"><i>1</i><span class="t-label">Idea</span></button>
+          <button type="button" data-go="1"><i>2</i><span class="t-label">Prototype</span></button>
+          <button type="button" data-go="2"><i>3</i><span class="t-label">Two boards</span></button>
+          <button type="button" data-go="3"><i>4</i><span class="t-label">Trigger</span></button>
+          <button type="button" data-go="4"><i>5</i><span class="t-label">Results</span></button>
         </div>
-        <div class="band-foot">
-          <dl class="stats">
-            <div><dt>2</dt><dd>custom PCBs: controller and base</dd></div>
-            <div><dt>232</dt><dd>distinct trigger positions, magnetic sensor</dd></div>
-            <div><dt>≤ 15°</dt><dd>magnetic vs mechanical angle deviation</dd></div>
-          </dl>
-          <ul class="tags">
-            <li>PCB design</li><li>NXP Kinetis</li><li>C</li><li>H-bridge</li>
-            <li>BLE</li><li>Magnetic sensing</li><li>Power supply</li>
-          </ul>
+
+        <div class="car-track" tabindex="0" aria-label="Slot car controller slides. Swipe sideways or use the left and right arrow keys.">
+          <!-- 1 · Idea: leads with the slot cars -->
+          <section class="car-slide car-slide-hero" role="group" aria-roledescription="slide" aria-label="1 of 5: Idea">
+            <div class="car-shots car-shots-one">
+              <figure>
+                <img src="assets/img/bachelor-slot-cars.jpg" width="1127" height="438"
+                     alt="Three slot cars, numbered 4, 5 and 6, side by side on a slot car track">
+                <span class="shot-tag"><b>Slot cars</b>the cars this controller drives</span>
+              </figure>
+              <p class="shot-cap">Cover photo of the thesis.</p>
+            </div>
+            <div class="car-cols car-idea">
+              <div>
+                <h3>Digital Slot Car Controller</h3>
+                <p class="car-lead">
+                  A hand controller and a base board that set how fast a slot car runs,
+                  with a magnetic trigger that has no friction.
+                </p>
+              </div>
+              <p class="note">
+                <strong>Honest status:</strong> a working prototype, not an industrialised product.
+                A few parts are still open: Bluetooth is slower than required, the rotary buttons
+                are glitchy and the SD card was not tested.
+              </p>
+            </div>
+            <dl class="stats car-stats">
+              <div><dt>2</dt><dd>custom PCBs: controller and base</dd></div>
+              <div><dt>232</dt><dd>distinct trigger positions, magnetic sensor</dd></div>
+              <div><dt>≤ 15°</dt><dd>magnetic vs mechanical angle deviation</dd></div>
+              <div><dt>1 ms</dt><dd>trigger to base over cable, 20× faster than required</dd></div>
+            </dl>
+          </section>
+
+          <!-- 2 · Prototype -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: The prototype">
+            <p class="label">2 · The prototype: a hand controller and a base board</p>
+            <div class="car-cols car-proto">
+              <figure>
+                <div class="pin-wrap">
+                  <img src="assets/img/bachelor-prototype.jpg" width="1025" height="450" loading="lazy"
+                       alt="The finished prototype on a white table: the transparent hand controller with trigger and rotary buttons on the right, plugged into the green base board with SD card and orange screw terminals on the left">
+                  <span class="pin" style="left:92.7%;top:64.4%" title="Rotary buttons">1</span>
+                  <span class="pin" style="left:69.5%;top:73.1%" title="Trigger">2</span>
+                  <span class="pin" style="left:83.9%;top:23.3%" title="Controller power">3</span>
+                  <span class="pin" style="left:38.2%;top:43.1%" title="D-Sub connector">4</span>
+                  <span class="pin" style="left:18.6%;top:58%" title="SD card">5</span>
+                  <span class="pin" style="left:10.3%;top:41.8%" title="Base power and motor output">6</span>
+                </div>
+                <figcaption>The finished prototype: the hand controller (right) plugged into the base board (left).</figcaption>
+              </figure>
+              <ol class="legend">
+                <li><i>1</i><div><b>Rotary buttons</b>Set the car's parameters while driving. Still glitchy.</div></li>
+                <li><i>2</i><div><b>Trigger</b>Read by a magnetic sensor. No friction.</div></li>
+                <li><i>3</i><div><b>Controller power</b>Battery, or USB cable.</div></li>
+                <li><i>4</i><div><b>D-Sub connector</b>The cable link to the base.</div></li>
+                <li><i>5</i><div><b>SD card</b>For saved settings. Not tested.</div></li>
+                <li><i>6</i><div><b>Base power and motor output</b>Drives the slot car's motor.</div></li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- 3 · Two boards -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Two custom boards">
+            <p class="label">3 · Two custom boards, one signal path</p>
+            <div class="car-cols car-boards">
+              <figure>
+                <img src="assets/img/slot-car-controller-pcb.jpg" width="1600" height="615" loading="lazy"
+                     alt="PCB layout of the controller board, shaped to fit inside the controller casing, with the battery area marked">
+                <figcaption>Controller PCB layout, shaped to fit the existing casing. The purple box marks the battery area.</figcaption>
+              </figure>
+              <ol class="flow">
+                <li><b>Hand controller</b>Magnetic trigger sensor, four rotary buttons, OLED screen, battery or USB.</li>
+                <li class="flow-arrow" aria-hidden="true">cable (UART) or Bluetooth</li>
+                <li><b>Base</b>Microcontroller, H-bridge motor driver, SD card slot.</li>
+                <li class="flow-arrow" aria-hidden="true">motor voltage (PWM)</li>
+                <li><b>Slot car</b>DC motor, 12 to 18 V.</li>
+              </ol>
+            </div>
+            <p class="car-work">What I did: component research, schematics, PCB layout, firmware, testing.</p>
+            <ul class="tags">
+              <li>PCB design</li><li>NXP Kinetis</li><li>C</li><li>H-bridge</li>
+              <li>BLE</li><li>Magnetic sensing</li><li>Power supply</li>
+            </ul>
+          </section>
+
+          <!-- 4 · Trigger -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: The trigger">
+            <p class="label">4 · The trigger: no friction, 232 positions</p>
+            <div class="car-cols car-trigger">
+              <figure>
+                <img src="assets/img/bachelor-trigger-chart.png" width="786" height="338" loading="lazy"
+                     alt="Line chart: mechanical trigger angle from minus 35 to plus 35 degrees against the angle measured by the magnetic sensor, rising from about minus 42 to about plus 42 degrees">
+                <figcaption>Trigger angle (bottom, −35° to +35°) against the angle the magnetic sensor measures (side). Most linear between −20° and +10°. Chart from the thesis.</figcaption>
+              </figure>
+              <div class="car-trigger-side">
+                <dl class="stats">
+                  <div><dt>232</dt><dd>distinct positions over the 70° measured</dd></div>
+                  <div><dt>≤ 15°</dt><dd>magnetic vs mechanical angle deviation</dd></div>
+                </dl>
+                <figure>
+                  <img src="assets/img/bachelor-sensor-position.jpg" width="321" height="226" loading="lazy"
+                       alt="Close-up of the small sensor board standing on the controller board, above the trigger magnet">
+                  <figcaption>The magnetic sensor on a small board, mounted above the trigger magnet.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 · Results -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Results and what is open">
+            <p class="label">5 · Tested, and what is still open</p>
+            <div class="car-cols car-tests">
+              <div>
+                <p class="label tl-label">Reaction time, trigger to motor signal</p>
+                <ul class="bars">
+                  <li><span class="bar-name">Cable (UART)</span><span class="bar"><i style="width:2.5%"></i></span><span class="bar-val">1 ms</span></li>
+                  <li><span class="bar-name">Bluetooth</span><span class="bar"><i class="slow" style="width:100%"></i></span><span class="bar-val">40 ms</span></li>
+                </ul>
+                <p class="bar-note">Required: 20 ms (marked on the bars). The cable is 20× faster than that. Bluetooth is two times too slow, but still fine to drive a car.</p>
+                <ul class="facts">
+                  <li><b>Motor driver:</b> the car starts moving at 30% power and reaches full output at 95%, linear in between.</li>
+                  <li><b>Controller power:</b> ripple cut from 300 mV to under 100 mV with three capacitors.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="label tl-label">Still open · 4</p>
+                <ol class="timeline next-list">
+                  <li><h3>Rotary buttons</h3><p>They glitch. A footprint error, fixed by hand, may be the cause.</p></li>
+                  <li><h3>SD card</h3><p>Built in, but not tested.</p></li>
+                  <li><h3>Bluetooth</h3><p>The module sends in batches, 40 ms apart. To be improved.</p></li>
+                  <li><h3>Casing and trigger</h3><p>The casing is cut by hand. A product would need a new casing and trigger.</p></li>
+                </ol>
+              </div>
+            </div>
+          </section>
         </div>
+        <p class="car-hint" hidden>Swipe sideways, or use the arrows, to follow the project →</p>
       </article>
       <div class="grid">
         <!-- Copy one <article class="card"> block per project.
@@ -490,15 +606,12 @@
     });
   </script>
   <script>
-    (function () {
-      var root = document.getElementById('smart-weight');
-      if (!root) return;
+    function initCarousel(root) {
       var track = root.querySelector('.car-track');
       var slides = Array.prototype.slice.call(track.querySelectorAll('.car-slide'));
       var tabs = root.querySelectorAll('.car-tabs button');
       var prev = root.querySelector('[data-dir="-1"]'), next = root.querySelector('[data-dir="1"]');
       var count = root.querySelector('.car-count');
-      var names = ['Idea', 'Biceps curl', 'Hardware', 'Data', 'Status'];
       var idx = 0, ticking = false;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       root.querySelector('.car-ctrl').hidden = false;
@@ -540,7 +653,8 @@
       });
       if (window.ResizeObserver) { new ResizeObserver(fit).observe(slides[0]); slides.forEach(function (s) { new ResizeObserver(function () { if (s === slides[idx]) fit(); }).observe(s); }); }
       update();
-    })();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.sw-carousel'), initCarousel);
   </script>
 </body>
 </html>
