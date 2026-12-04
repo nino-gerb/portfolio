@@ -360,13 +360,17 @@
               </div>
               <div class="ms-box ms-null">
                 <p class="label tl-label">Null · classes 7–12</p>
-                <p>People also lift the mouse without meaning a gesture, for example to move it back to
+                <ul class="ges-mini ms-null-tiles">
+                  <li><img src="assets/img/null-gesture-1.png" width="340" height="280" alt="Hand lifting the mouse, arrows forward and back: front–back" loading="lazy">Front–back</li>
+                  <li><img src="assets/img/null-gesture-2.png" width="340" height="280" alt="Hand lifting the mouse, arrows to the left and right: left–right" loading="lazy">Left–right</li>
+                  <li><img src="assets/img/null-gesture-3.png" width="340" height="280" alt="Hand lifting the mouse, arrow to the left: cursor left" loading="lazy">Cursor left</li>
+                  <li><img src="assets/img/null-gesture-4.png" width="340" height="280" alt="Hand lifting the mouse, arrow to the right: cursor right" loading="lazy">Cursor right</li>
+                  <li><img src="assets/img/null-gesture-5.png" width="340" height="280" alt="Hand lifting the mouse, arrow pointing forward: cursor up" loading="lazy">Cursor up</li>
+                  <li><img src="assets/img/null-gesture-6.png" width="340" height="280" alt="Hand lifting the mouse, arrow pointing back: cursor down" loading="lazy">Cursor down</li>
+                </ul>
+                <p class="ms-null-text">People also lift the mouse without meaning a gesture, for example to move it back to
                    the middle of the mouse pad. Those lifts became their own "Null" classes, so the model
                    learns to ignore them.</p>
-                <ul class="tags">
-                  <li>Cursor left</li><li>Cursor right</li><li>Cursor up</li><li>Cursor down</li>
-                  <li>Front–back</li><li>Left–right</li>
-                </ul>
               </div>
             </div>
             <p class="car-work">Why it matters: in a survey of 29 people at the PolyLan event in Lausanne,
@@ -441,13 +445,22 @@
                 <p class="bar-note">The 1D-CNN knows all 12 classes and reaches a Macro F1 of 0.91.
                   The DTW numbers are for a smaller set-up ("Two-Pass" search, 4 classes: two gestures plus Null)
                   for very small devices.</p>
+                <figure class="ms-avatar">
+                  <div class="ms-avatar-pair">
+                    <img src="assets/img/avatar-unity-rig.png" width="468" height="407" loading="lazy"
+                         alt="Avatar in Unity: the skeletal rig of the recorded person, standing in a T-pose">
+                    <img src="assets/img/avatar-unity-mouse.png" width="360" height="255" loading="lazy"
+                         alt="Close-up in Unity: the avatar's hand holding the virtual mouse, with the axes of the virtual accelerometer">
+                  </div>
+                  <figcaption>The simulated user in Unity: the avatar's skeletal rig (left) and its hand on the virtual mouse (right). Figure from the thesis.</figcaption>
+                </figure>
               </div>
               <div>
                 <p class="label tl-label">What it shows</p>
                 <ol class="timeline">
                   <li><h3>It works</h3><p>Real-time gesture detection with only a 3-axis accelerometer is possible.</p></li>
                   <li><h3>Null class</h3><p>Routine lifts to move the mouse are learned and ignored.</p></li>
-                  <li><h3>Simulation</h3><p>Helps when real data is scarce and when moving to another prototype, but does not fully replace real data.</p></li>
+                  <li><h3>Simulation</h3><p>The avatar in Unity turns one recording into many virtual users. It helps when real data is scarce and when moving to another prototype, but does not fully replace real data.</p></li>
                 </ol>
                 <ul class="tags">
                   <li>TinyML</li><li>1D-CNN</li><li>DTW / DBA</li><li>Quantization</li>

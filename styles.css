@@ -525,3 +525,9 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
   .ms-classes, .ms-data { grid-template-columns: 1fr 1fr; }
   .ms-proto { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }
+.ms-null-text { margin-top: 12px !important; }
+.ms-avatar { margin: 18px 0 0; }
+.ms-avatar-pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.412fr); gap: 8px; align-items: start; }
+.car-slide .ms-avatar-pair img { display: block; width: 100%; height: auto; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
+.ms-avatar-pair img:first-child { aspect-ratio: 468 / 407; }
+.ms-avatar-pair img:last-child { aspect-ratio: 360 / 255; }
