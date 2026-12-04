@@ -276,58 +276,188 @@
       </article>
 
       <!-- Master's thesis -->
-      <article class="thesis band band-2">
-        <div class="band-text">
+      <!-- Do not add links to the thesis PDF or the defense slides until it is confirmed that the
+           industry thesis may be published. -->
+      <article class="thesis sw-carousel ms-carousel" id="masters-thesis" aria-roledescription="carousel" aria-label="Master's thesis, Gesture Detection with Accelerometer, 5 slides">
+        <div class="car-head">
           <div class="thesis-meta">
             <span class="badge">Master's thesis</span>
             <span>EPFL · CVLab, in collaboration with Logitech</span>
             <span>April 2026</span>
           </div>
-          <h3>Gesture Detection with Accelerometer</h3>
-          <p>
-            Can a computer mouse recognise gestures using only its built-in 3-axis accelerometer?
-            This thesis explores gesture recognition as a way to trigger shortcuts on productivity
-            mice without additional hardware. It combines real data collection with a synthetic data
-            pipeline built on Unity3D and the Captury Live motion-capture system, which models
-            biomechanical diversity, sensor placement and device geometry. A dedicated "Null" class
-            separates intentional gestures from routine mouse repositioning.
-          </p>
-          <p>
-            Three classifiers — 1D-CNN, feed-forward network and Dynamic Time Warping — were
-            trained, quantized and deployed on the Nordic nRF54L15-DK.
-          </p>
-        </div>
-        <div class="figs band-figs">
-          <figure class="wide">
-            <img src="assets/img/gesture-set.png" width="1800" height="317" loading="lazy"
-                 alt="Illustrations of the six mouse gestures: flick right, flick left, shake, flick up, roll right, roll left">
-            <figcaption>The six intentional gestures the model recognises.</figcaption>
-          </figure>
-          <figure class="wide">
-            <img src="assets/img/gesture-architecture.jpg" width="1600" height="832" loading="lazy"
-                 alt="System diagram: accelerometer data from the mouse goes to a host PC for buffering and downsampling, then over UART to the nRF54L15-DK, which runs DTW, FNN or 1D-CNN inference and returns the class">
-            <figcaption>Prototype architecture: mouse accelerometer → host PC → inference on the nRF54L15-DK.</figcaption>
-          </figure>
-        </div>
-        <div class="band-foot">
-          <dl class="stats">
-            <div><dt>0.91</dt><dd>Macro F1, 12-class 1D-CNN</dd></div>
-            <div><dt>2.70 ms</dt><dd>CNN inference on nRF54L15</dd></div>
-            <div><dt>4.9 KB</dt><dd>8-bit quantized CNN</dd></div>
-            <div><dt>0.24 KB</dt><dd>"Two-Pass" DTW, 0.32 ms</dd></div>
-          </dl>
-          <ul class="tags">
-            <li>TinyML</li><li>1D-CNN</li><li>DTW / DBA</li><li>Quantization</li>
-            <li>nRF54L15</li><li>Unity3D</li><li>Motion capture</li><li>Python</li><li>C</li>
-          </ul>
-          <!-- Add links once you have confirmed the thesis may be published (industry thesis).
-               Put files in assets/docs/ and uncomment:
-          <div class="links">
-            <a href="assets/docs/master-thesis.pdf">Read the thesis (PDF)</a>
-            <a href="assets/docs/master-thesis-slides.pdf">Defense slides</a>
+          <div class="car-ctrl" hidden>
+            <button type="button" class="car-btn" data-dir="-1" aria-label="Previous slide">←</button>
+            <span class="car-count" aria-live="polite"><b>1</b> / 5</span>
+            <button type="button" class="car-btn" data-dir="1" aria-label="Next slide">→</button>
           </div>
-          -->
         </div>
+        <div class="car-tabs" role="group" aria-label="Slides" hidden>
+          <button type="button" data-go="0" aria-current="true"><i>1</i><span class="t-label">Idea</span></button>
+          <button type="button" data-go="1"><i>2</i><span class="t-label">Gesture or not</span></button>
+          <button type="button" data-go="2"><i>3</i><span class="t-label">Data</span></button>
+          <button type="button" data-go="3"><i>4</i><span class="t-label">Prototype</span></button>
+          <button type="button" data-go="4"><i>5</i><span class="t-label">Results</span></button>
+        </div>
+
+        <div class="car-track" tabindex="0" aria-label="Gesture detection slides. Swipe sideways or use the left and right arrow keys.">
+          <!-- 1 · Idea: leads with the six gestures -->
+          <section class="car-slide car-slide-hero" role="group" aria-roledescription="slide" aria-label="1 of 5: Idea">
+            <div class="ges-hero">
+              <ol class="ges-grid">
+                <li><img src="assets/img/gesture-1.png" width="340" height="280" alt="Hand on a mouse, arrow pointing sideways: flick right"><span><i>1</i>Flick right</span></li>
+                <li><img src="assets/img/gesture-2.png" width="340" height="280" alt="Hand on a mouse, arrow pointing to the other side: flick left"><span><i>2</i>Flick left</span></li>
+                <li><img src="assets/img/gesture-3.png" width="340" height="280" alt="Hand on a mouse with a zigzag arrow: shake"><span><i>3</i>Shake</span></li>
+                <li><img src="assets/img/gesture-4.png" width="340" height="280" alt="Hand on a mouse, arrow pointing up: flick up"><span><i>4</i>Flick up</span></li>
+                <li><img src="assets/img/gesture-5.png" width="340" height="280" alt="Hand on a mouse, curved arrow to the right: roll right"><span><i>5</i>Roll right</span></li>
+                <li><img src="assets/img/gesture-6.png" width="340" height="280" alt="Hand on a mouse, curved arrow to the left: roll left"><span><i>6</i>Roll left</span></li>
+              </ol>
+              <span class="shot-tag"><b>Six gestures</b>one 3-axis accelerometer, no extra hardware</span>
+            </div>
+            <p class="shot-cap">The six gestures the model recognises. Drawings from the thesis.</p>
+            <div class="car-cols car-idea">
+              <div>
+                <h3>Gesture Detection with Accelerometer</h3>
+                <p class="car-lead">
+                  Can a computer mouse recognise gestures using only its built-in 3-axis accelerometer?
+                  A quick flick or roll of the mouse could then trigger a shortcut.
+                </p>
+              </div>
+              <p class="note">
+                <strong>What I built:</strong> real and synthetic training data, three classifiers
+                (1D-CNN, feed-forward network, Dynamic Time Warping), and a prototype that runs them
+                on a Nordic nRF54L15 microcontroller.
+              </p>
+            </div>
+            <dl class="stats car-stats">
+              <div><dt>0.91</dt><dd>Macro F1, 12-class 1D-CNN</dd></div>
+              <div><dt>2.70 ms</dt><dd>CNN inference on nRF54L15</dd></div>
+              <div><dt>4.9 KB</dt><dd>8-bit quantized CNN</dd></div>
+              <div><dt>0.24 KB</dt><dd>"Two-Pass" DTW, 0.32 ms</dd></div>
+            </dl>
+          </section>
+
+          <!-- 2 · Gesture or not: the Null class -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Gesture or just moving the mouse">
+            <p class="label">2 · Gesture, or just moving the mouse?</p>
+            <ol class="flow flow-h">
+              <li><b>Lift</b>Every gesture starts by lifting the mouse.</li>
+              <li class="flow-arrow" aria-hidden="true">record</li>
+              <li><b>Short window</b>The accelerometer signal (x, y, z) during the lift.</li>
+              <li class="flow-arrow" aria-hidden="true">classify</li>
+              <li><b>Gesture or Null</b>A gesture triggers a shortcut. Null does nothing.</li>
+            </ol>
+            <div class="car-cols ms-classes">
+              <div class="ms-box">
+                <p class="label tl-label">Gestures · classes 1–6</p>
+                <ul class="ges-mini">
+                  <li><img src="assets/img/gesture-1.png" width="340" height="280" alt="" loading="lazy">Flick right</li>
+                  <li><img src="assets/img/gesture-2.png" width="340" height="280" alt="" loading="lazy">Flick left</li>
+                  <li><img src="assets/img/gesture-3.png" width="340" height="280" alt="" loading="lazy">Shake</li>
+                  <li><img src="assets/img/gesture-4.png" width="340" height="280" alt="" loading="lazy">Flick up</li>
+                  <li><img src="assets/img/gesture-5.png" width="340" height="280" alt="" loading="lazy">Roll right</li>
+                  <li><img src="assets/img/gesture-6.png" width="340" height="280" alt="" loading="lazy">Roll left</li>
+                </ul>
+              </div>
+              <div class="ms-box ms-null">
+                <p class="label tl-label">Null · classes 7–12</p>
+                <p>People also lift the mouse without meaning a gesture, for example to move it back to
+                   the middle of the mouse pad. Those lifts became their own "Null" classes, so the model
+                   learns to ignore them.</p>
+                <ul class="tags">
+                  <li>Cursor left</li><li>Cursor right</li><li>Cursor up</li><li>Cursor down</li>
+                  <li>Front–back</li><li>Left–right</li>
+                </ul>
+              </div>
+            </div>
+            <p class="car-work">Why it matters: in a survey of 29 people at the PolyLan event in Lausanne,
+              false triggers were a key concern.</p>
+          </section>
+
+          <!-- 3 · Data: real plus synthetic -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Real and synthetic data">
+            <p class="label">3 · Data: real recordings plus a simulation</p>
+            <div class="car-cols ms-data">
+              <div class="ms-box">
+                <p class="label tl-label">Real data · two mouse prototypes</p>
+                <dl class="stats ms-data-stats">
+                  <div><dt>35</dt><dd>participants, first prototype</dd></div>
+                  <div><dt>17</dt><dd>participants, second prototype</dd></div>
+                  <div><dt>30 s</dt><dd>of recording per class</dd></div>
+                </dl>
+                <p class="ms-sub">Augmented with:</p>
+                <ul class="tags">
+                  <li>Mirrored x-axis (left-handed users)</li><li>Small noise</li><li>Small rotations</li>
+                </ul>
+              </div>
+              <div class="ms-box">
+                <p class="label tl-label">Synthetic data · Unity3D + Captury Live</p>
+                <ol class="flow">
+                  <li><b>Motion capture</b>Captury Live records a person doing the gestures.</li>
+                  <li class="flow-arrow" aria-hidden="true">replay</li>
+                  <li><b>Avatar in Unity3D</b>The avatar holds a virtual mouse with a virtual accelerometer.</li>
+                  <li class="flow-arrow" aria-hidden="true">vary</li>
+                  <li><b>Many virtual users</b>Body size, grip and sensor position change for each copy.</li>
+                </ol>
+              </div>
+            </div>
+            <p class="car-work">The simulation helps most where real data is scarce, for example a new
+              prototype with the sensor in another place. It did not fully replace real data.</p>
+          </section>
+
+          <!-- 4 · Prototype -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Prototype architecture">
+            <p class="label">4 · The prototype: from the mouse to the microcontroller</p>
+            <div class="car-cols ms-proto">
+              <figure>
+                <img src="assets/img/gesture-architecture.jpg" width="1600" height="832" loading="lazy"
+                     alt="System diagram: accelerometer data from the mouse goes to a host PC for buffering and downsampling, then over UART to the nRF54L15-DK, which runs DTW, FNN or 1D-CNN inference and returns the class">
+                <figcaption>Prototype architecture: mouse accelerometer → host PC → inference on the nRF54L15-DK.</figcaption>
+              </figure>
+              <ol class="legend">
+                <li><i>1</i><div><b>Mouse</b>Sends x, y, z acceleration and a lift status bit.</div></li>
+                <li><i>2</i><div><b>Host PC</b>Records the lift, then downsamples it to a short, fixed window.</div></li>
+                <li><i>3</i><div><b>UART</b>Sends the window to the board.</div></li>
+                <li><i>4</i><div><b>nRF54L15-DK</b>Runs DTW, FNN or 1D-CNN on Zephyr RTOS and returns the class.</div></li>
+                <li><i>5</i><div><b>Shortcut</b>The PC runs the matching action, for example Ctrl Z or Ctrl Y.</div></li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- 5 · Results -->
+          <section class="car-slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Results">
+            <p class="label">5 · Results on the microcontroller</p>
+            <div class="car-cols car-tests">
+              <div>
+                <p class="label tl-label">Inference time on nRF54L15</p>
+                <ul class="bars bars-plain">
+                  <li><span class="bar-name">1D-CNN</span><span class="bar"><i style="width:100%"></i></span><span class="bar-val">2.70 ms</span></li>
+                  <li><span class="bar-name">DTW</span><span class="bar"><i style="width:11.9%"></i></span><span class="bar-val">0.32 ms</span></li>
+                </ul>
+                <p class="label tl-label ms-bars-gap">Model size, 8-bit</p>
+                <ul class="bars bars-plain">
+                  <li><span class="bar-name">1D-CNN</span><span class="bar"><i style="width:100%"></i></span><span class="bar-val">4.9 KB</span></li>
+                  <li><span class="bar-name">DTW</span><span class="bar"><i style="width:4.9%"></i></span><span class="bar-val">0.24 KB</span></li>
+                </ul>
+                <p class="bar-note">The 1D-CNN knows all 12 classes and reaches a Macro F1 of 0.91.
+                  The DTW numbers are for a smaller set-up ("Two-Pass" search, 4 classes: two gestures plus Null)
+                  for very small devices.</p>
+              </div>
+              <div>
+                <p class="label tl-label">What it shows</p>
+                <ol class="timeline">
+                  <li><h3>It works</h3><p>Real-time gesture detection with only a 3-axis accelerometer is possible.</p></li>
+                  <li><h3>Null class</h3><p>Routine lifts to move the mouse are learned and ignored.</p></li>
+                  <li><h3>Simulation</h3><p>Helps when real data is scarce and when moving to another prototype, but does not fully replace real data.</p></li>
+                </ol>
+                <ul class="tags">
+                  <li>TinyML</li><li>1D-CNN</li><li>DTW / DBA</li><li>Quantization</li>
+                  <li>nRF54L15</li><li>Unity3D</li><li>Motion capture</li><li>Python</li><li>C</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="car-hint" hidden>Swipe sideways, or use the arrows, to follow the project →</p>
       </article>
 
       <!-- Bachelor's thesis: one project, moves sideways -->
